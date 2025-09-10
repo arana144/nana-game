@@ -1,0 +1,400 @@
+/* Game Container */
+.game-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: white;
+}
+
+.game-container h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Player Areas */
+.player-area {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px 0;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.computer-area {
+  background: rgba(255, 0, 0, 0.1);
+}
+
+.human-area {
+  background: rgba(0, 255, 0, 0.1);
+}
+
+.player-area h3 {
+  margin: 0 0 15px 0;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+/* Pile Area */
+.pile-area {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.pile-area h3 {
+  margin: 0 0 15px 0;
+  font-size: 1.5rem;
+}
+
+/* Card Styling */
+.card {
+  width: 80px;
+  height: 120px;
+  border-radius: 10px;
+  margin: 5px;
+  display: inline-block;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: default;
+}
+
+.card.clickable {
+  cursor: pointer;
+}
+
+.card.clickable:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+
+.card.face-up {
+  background: white;
+  border: 2px solid #333;
+}
+
+.card.face-down {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  border: 2px solid #1a1a1a;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 8px;
+}
+
+.card-rank {
+  font-size: 1.2rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.card-suit {
+  font-size: 1.5rem;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 2rem;
+}
+
+/* Deck Styling */
+.deck {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 140px;
+}
+
+.pile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 140px;
+}
+
+/* Buttons */
+.play-btn {
+  background: linear-gradient(45deg, #4CAF50, #45a049);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.play-btn:hover:not(:disabled) {
+  background: linear-gradient(45deg, #45a049, #4CAF50);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+.play-btn:disabled {
+  background: #666;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.new-game-btn {
+  background: linear-gradient(45deg, #FF6B6B, #ee5a52);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.new-game-btn:hover {
+  background: linear-gradient(45deg, #ee5a52, #FF6B6B);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+/* Game Info */
+.game-info {
+  text-align: center;
+  margin: 20px 0;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.game-info p {
+  margin: 5px 0;
+  font-size: 1.1rem;
+}
+
+/* Game Over */
+.game-over {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.game-over h2 {
+  font-size: 3rem;
+  margin: 0 0 20px 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.game-over p {
+  font-size: 1.5rem;
+  margin: 20px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .game-container {
+    padding: 10px;
+  }
+  
+  .game-container h1 {
+    font-size: 2rem;
+  }
+  
+  .card {
+    width: 60px;
+    height: 90px;
+  }
+  
+  .card-rank {
+    font-size: 1rem;
+  }
+  
+  .card-suit {
+    font-size: 1.2rem;
+  }
+  
+  .play-btn, .new-game-btn {
+    padding: 12px 24px;
+    font-size: 1rem;
+  }
+}
+
+/* Animations */
+@keyframes cardPlay {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.card.played {
+  animation: cardPlay 0.5s ease-in-out;
+}
+
+/* Color classes for cards */
+.card.red {
+  color: #d32f2f;
+}
+
+.card.black {
+  color: #333;
+}
+
+/* Celebration Overlay */
+.celebration-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.celebration-content {
+  background: linear-gradient(135deg, #ff6b6b, #ffa500);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  animation: celebrationBounce 0.6s ease-out;
+  border: 3px solid #fff;
+  max-width: 400px;
+  width: 90%;
+}
+
+.celebration-emoji {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: celebrationSpin 1s ease-in-out infinite;
+}
+
+.celebration-text {
+  color: white;
+  font-size: 2rem;
+  margin: 0 0 20px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  font-weight: bold;
+}
+
+.celebration-card {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.celebration-card .card {
+  transform: scale(1.5);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  animation: cardCelebration 0.8s ease-in-out;
+}
+
+.celebration-subtitle {
+  color: white;
+  font-size: 1.2rem;
+  margin: 10px 0 0 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  font-weight: 500;
+}
+
+/* Celebration Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes celebrationBounce {
+  0% { 
+    transform: scale(0.3) rotate(-10deg);
+    opacity: 0;
+  }
+  50% { 
+    transform: scale(1.1) rotate(5deg);
+    opacity: 1;
+  }
+  100% { 
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes celebrationSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(10deg) scale(1.1); }
+  50% { transform: rotate(0deg) scale(1.2); }
+  75% { transform: rotate(-10deg) scale(1.1); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes cardCelebration {
+  0% { 
+    transform: scale(1.5) rotate(0deg);
+  }
+  25% { 
+    transform: scale(1.7) rotate(5deg);
+  }
+  50% { 
+    transform: scale(1.6) rotate(-3deg);
+  }
+  75% { 
+    transform: scale(1.8) rotate(2deg);
+  }
+  100% { 
+    transform: scale(1.5) rotate(0deg);
+  }
+}
+
+/* Responsive celebration */
+@media (max-width: 768px) {
+  .celebration-content {
+    padding: 30px 20px;
+    margin: 20px;
+  }
+  
+  .celebration-emoji {
+    font-size: 3rem;
+  }
+  
+  .celebration-text {
+    font-size: 1.5rem;
+  }
+  
+  .celebration-card .card {
+    transform: scale(1.2);
+  }
+  
+  .celebration-subtitle {
+    font-size: 1rem;
+  }
+}
